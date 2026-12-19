@@ -6,6 +6,7 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/database/prisma";
 import { signIn } from "@/lib/auth/config";
+import { AuthError } from "next-auth";
 
 const registerSchema = z.object({
   firstName: z.string().trim().min(1).max(80),
@@ -55,11 +56,20 @@ export async function loginCustomer(formData: FormData) {
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
 
-  await signIn("credentials", {
-    email,
-    password,
-    redirectTo: "/dashboard",
-  });
+  try {
+    await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
+  } catch (error) {
+    if (error instanceof AuthError) {
+      redirect("/login?error=invalid");
+    }
+    throw error;
+  }
+
+  redirect("/dashboard");
 }
 
 export async function requestPasswordReset(formData: FormData) {
