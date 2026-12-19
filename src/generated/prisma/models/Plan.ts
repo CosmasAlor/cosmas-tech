@@ -671,14 +671,6 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type PlanCreateNestedOneWithoutOrderItemsInput = {
   create?: Prisma.XOR<Prisma.PlanCreateWithoutOrderItemsInput, Prisma.PlanUncheckedCreateWithoutOrderItemsInput>
   connectOrCreate?: Prisma.PlanCreateOrConnectWithoutOrderItemsInput

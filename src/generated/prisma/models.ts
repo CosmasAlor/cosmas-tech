@@ -9,6 +9,10 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/Account'
+export type * from './models/Session'
+export type * from './models/VerificationToken'
+export type * from './models/PasswordResetToken'
 export type * from './models/CustomerProfile'
 export type * from './models/Service'
 export type * from './models/Plan'
