@@ -1,12 +1,12 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { randomBytes, createHash } from "node:crypto";
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/database/prisma";
 import { signIn } from "@/lib/auth/config";
 import { AuthError } from "next-auth";
+import { getSafeInternalRedirect } from "@/lib/auth/redirects";
 
 const registerSchema = z.object({
   firstName: z.string().trim().min(1).max(80),
@@ -16,6 +16,7 @@ const registerSchema = z.object({
 });
 
 export async function registerCustomer(formData: FormData) {
+  const callbackUrl = getSafeInternalRedirect(String(formData.get("callbackUrl") ?? ""));
   const parsed = registerSchema.safeParse({
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
@@ -23,14 +24,14 @@ export async function registerCustomer(formData: FormData) {
     password: formData.get("password"),
   });
   if (!parsed.success) {
-    redirect("/register?error=invalid");
+    redirect(`/register?error=invalid&callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }
 
   const existing = await prisma.user.findUnique({
     where: { email: parsed.data.email },
   });
   if (existing) {
-    redirect("/register?error=exists");
+    redirect(`/register?error=exists&callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }
 
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
@@ -49,12 +50,13 @@ export async function registerCustomer(formData: FormData) {
     },
   });
 
-  redirect("/login?registered=1");
+  redirect(`/login?registered=1&callbackUrl=${encodeURIComponent(callbackUrl)}`);
 }
 
 export async function loginCustomer(formData: FormData) {
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
+  const callbackUrl = getSafeInternalRedirect(String(formData.get("callbackUrl") ?? ""));
 
   try {
     await signIn("credentials", {
@@ -64,32 +66,10 @@ export async function loginCustomer(formData: FormData) {
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      redirect("/login?error=invalid");
+      redirect(`/login?error=invalid&callbackUrl=${encodeURIComponent(callbackUrl)}`);
     }
     throw error;
   }
 
-  redirect("/dashboard");
-}
-
-export async function requestPasswordReset(formData: FormData) {
-  const email = z.email().safeParse(String(formData.get("email") ?? "").toLowerCase());
-  if (!email.success) {
-    redirect("/forgot-password?error=invalid");
-  }
-
-  const user = await prisma.user.findUnique({ where: { email: email.data } });
-  if (user) {
-    const token = randomBytes(32).toString("hex");
-    const tokenHash = createHash("sha256").update(token).digest("hex");
-    await prisma.passwordResetToken.create({
-      data: {
-        userId: user.id,
-        tokenHash,
-        expiresAt: new Date(Date.now() + 60 * 60 * 1000),
-      },
-    });
-  }
-
-  redirect("/forgot-password?sent=1");
+  redirect(callbackUrl);
 }

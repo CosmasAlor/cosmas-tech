@@ -103,6 +103,11 @@ export type SupportTicket = Prisma.SupportTicketModel
  */
 export type SupportMessage = Prisma.SupportMessageModel
 /**
+ * Model HostingQuote
+ * 
+ */
+export type HostingQuote = Prisma.HostingQuoteModel
+/**
  * Model Notification
  * 
  */

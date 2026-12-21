@@ -30,6 +30,7 @@ export type AccountStatus = (typeof AccountStatus)[keyof typeof AccountStatus]
 
 
 export const OrderStatus = {
+  DRAFT: 'DRAFT',
   PENDING: 'PENDING',
   AWAITING_PAYMENT: 'AWAITING_PAYMENT',
   PAYMENT_VERIFICATION: 'PAYMENT_VERIFICATION',
@@ -43,6 +44,25 @@ export const OrderStatus = {
 } as const
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const HostingQuoteBilling = {
+  ONE_TIME: 'ONE_TIME',
+  MONTHLY: 'MONTHLY'
+} as const
+
+export type HostingQuoteBilling = (typeof HostingQuoteBilling)[keyof typeof HostingQuoteBilling]
+
+
+export const HostingQuoteStatus = {
+  SENT: 'SENT',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type HostingQuoteStatus = (typeof HostingQuoteStatus)[keyof typeof HostingQuoteStatus]
 
 
 export const PaymentStatus = {

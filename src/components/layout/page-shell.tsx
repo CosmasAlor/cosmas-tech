@@ -4,10 +4,10 @@ import { SiteHeader } from "./site-header";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#07090e] text-white">
+    <div className="min-h-screen overflow-hidden bg-[#07090e] text-white">
       <SiteHeader />
-      {children}
+      <main>{children}</main>
       <SiteFooter />
-    </main>
+    </div>
   );
 }

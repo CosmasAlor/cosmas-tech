@@ -68,6 +68,7 @@ export const ModelName = {
   ProvisioningJob: 'ProvisioningJob',
   SupportTicket: 'SupportTicket',
   SupportMessage: 'SupportMessage',
+  HostingQuote: 'HostingQuote',
   Notification: 'Notification',
   AuditLog: 'AuditLog'
 } as const
@@ -339,6 +340,27 @@ export const SupportMessageScalarFieldEnum = {
 } as const
 
 export type SupportMessageScalarFieldEnum = (typeof SupportMessageScalarFieldEnum)[keyof typeof SupportMessageScalarFieldEnum]
+
+
+export const HostingQuoteScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  customerId: 'customerId',
+  createdById: 'createdById',
+  description: 'description',
+  amount: 'amount',
+  currency: 'currency',
+  billingType: 'billingType',
+  status: 'status',
+  orderId: 'orderId',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  declinedAt: 'declinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HostingQuoteScalarFieldEnum = (typeof HostingQuoteScalarFieldEnum)[keyof typeof HostingQuoteScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

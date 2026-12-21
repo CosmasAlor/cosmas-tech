@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LockKeyhole } from "lucide-react";
 import { PageShell } from "@/components/layout/page-shell";
 import { loginCustomer } from "@/lib/auth/actions";
+import { getSafeInternalRedirect } from "@/lib/auth/redirects";
 
 export const metadata: Metadata = {
   title: "Sign in | COSMAS TECH",
@@ -13,9 +14,10 @@ export const instant = false;
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; registered?: string }>;
+  searchParams: Promise<{ error?: string | string[]; registered?: string | string[]; callbackUrl?: string | string[] }>;
 }) {
   const params = await searchParams;
+  const callbackUrl = getSafeInternalRedirect(params.callbackUrl);
 
   return (
     <PageShell>
@@ -34,6 +36,7 @@ export default async function LoginPage({
             </div>
           )}
           <form action={loginCustomer} className="mt-7 space-y-4 text-left">
+            <input type="hidden" name="callbackUrl" value={callbackUrl} />
             <label className="block text-xs text-slate-400">Email
               <input name="email" type="email" required autoComplete="email" className="mt-2 w-full rounded-xl border border-white/10 bg-[#0b1018] px-4 py-3 text-sm text-white" />
             </label>
@@ -43,7 +46,7 @@ export default async function LoginPage({
             <button type="submit" className="w-full rounded-xl bg-blue-500 px-5 py-4 text-sm font-semibold">Sign in</button>
           </form>
           <div className="mt-6 flex justify-between text-sm">
-            <a href="/register" className="font-semibold text-blue-400">Create account</a>
+            <a href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="font-semibold text-blue-400">Create account</a>
             <a href="/forgot-password" className="text-slate-400 hover:text-white">Forgot password</a>
           </div>
         </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X, Zap } from "lucide-react";
+import { signOut, useSession } from "next-auth/react";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -15,6 +16,18 @@ const navigation = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { data: session, status, update } = useSession();
+  const refreshedSession = useRef(false);
+  const isAuthenticated = status === "authenticated";
+  const isAdministrator =
+    session?.user.role === "ADMINISTRATOR" || session?.user.role === "SUPER_ADMINISTRATOR";
+  const accountHref = isAdministrator ? "/admin" : "/dashboard";
+
+  useEffect(() => {
+    if (refreshedSession.current) return;
+    refreshedSession.current = true;
+    void update();
+  }, [update]);
 
   return (
     <header className="relative z-50 px-5 pt-5 sm:px-8">
@@ -28,7 +41,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-[13px] text-slate-400 xl:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 text-[13px] text-slate-400 lg:flex xl:gap-7" aria-label="Primary navigation">
           {navigation.map((item) => (
             <Link key={item.href} href={item.href} className="transition hover:text-white">
               {item.label}
@@ -36,18 +49,37 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 sm:flex">
-          <Link href="/login" className="text-sm text-slate-300 transition hover:text-white">
-            Sign in
-          </Link>
-          <Link href="/register" className="rounded-xl bg-blue-500 px-5 py-3 text-xs font-semibold transition hover:bg-blue-400">
-            Get started
-          </Link>
+        <div className="hidden items-center gap-5 lg:flex">
+          {status === "loading" ? (
+            <div className="h-10 w-32 animate-pulse rounded-xl bg-white/[0.06]" aria-hidden="true" />
+          ) : isAuthenticated ? (
+            <>
+              <Link href={accountHref} className="text-sm text-slate-300 transition hover:text-white">
+                {isAdministrator ? "Admin" : "Dashboard"}
+              </Link>
+              <button
+                type="button"
+                onClick={() => void signOut({ redirectTo: "/" })}
+                className="rounded-xl bg-blue-500 px-5 py-3 text-xs font-semibold transition hover:bg-blue-400"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="text-sm text-slate-300 transition hover:text-white">
+                Sign in
+              </Link>
+              <Link href="/register" className="rounded-xl bg-blue-500 px-5 py-3 text-xs font-semibold transition hover:bg-blue-400">
+                Get started
+              </Link>
+            </>
+          )}
         </div>
 
         <button
           type="button"
-          className="rounded-lg border border-white/10 p-2 sm:hidden"
+          className="rounded-lg border border-white/10 p-2 lg:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
@@ -57,7 +89,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <nav className="mx-auto mt-2 max-w-7xl rounded-xl border border-white/10 bg-[#10141c] p-5 sm:hidden" aria-label="Mobile navigation">
+        <nav className="mx-auto mt-2 max-w-7xl rounded-xl border border-white/10 bg-[#10141c] p-5 lg:hidden" aria-label="Mobile navigation">
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -69,12 +101,31 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="mt-4 grid grid-cols-2 gap-3">
-            <Link href="/login" className="rounded-lg border border-white/10 p-3 text-center text-sm text-slate-300">
-              Sign in
-            </Link>
-            <Link href="/register" className="rounded-lg bg-blue-500 p-3 text-center text-sm font-semibold">
-              Get started
-            </Link>
+            {status === "loading" ? (
+              <div className="col-span-2 h-11 animate-pulse rounded-lg bg-white/[0.06]" aria-hidden="true" />
+            ) : isAuthenticated ? (
+              <>
+                <Link href={accountHref} onClick={() => setMenuOpen(false)} className="rounded-lg border border-white/10 p-3 text-center text-sm text-slate-300">
+                  {isAdministrator ? "Admin" : "Dashboard"}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void signOut({ redirectTo: "/" })}
+                  className="rounded-lg bg-blue-500 p-3 text-center text-sm font-semibold"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="rounded-lg border border-white/10 p-3 text-center text-sm text-slate-300">
+                  Sign in
+                </Link>
+                <Link href="/register" className="rounded-lg bg-blue-500 p-3 text-center text-sm font-semibold">
+                  Get started
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       )}

@@ -348,6 +348,40 @@ export type EnumSupportStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumSupportStatusFilter<$PrismaModel>
 }
 
+export type EnumHostingQuoteBillingFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteBilling | Prisma.EnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteBillingFilter<$PrismaModel> | $Enums.HostingQuoteBilling
+}
+
+export type EnumHostingQuoteStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteStatus | Prisma.EnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteStatusFilter<$PrismaModel> | $Enums.HostingQuoteStatus
+}
+
+export type EnumHostingQuoteBillingWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteBilling | Prisma.EnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteBillingWithAggregatesFilter<$PrismaModel> | $Enums.HostingQuoteBilling
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumHostingQuoteBillingFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumHostingQuoteBillingFilter<$PrismaModel>
+}
+
+export type EnumHostingQuoteStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteStatus | Prisma.EnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteStatusWithAggregatesFilter<$PrismaModel> | $Enums.HostingQuoteStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumHostingQuoteStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumHostingQuoteStatusFilter<$PrismaModel>
+}
+
 export type JsonNullableFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -744,6 +778,40 @@ export type NestedEnumSupportStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSupportStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSupportStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumHostingQuoteBillingFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteBilling | Prisma.EnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteBillingFilter<$PrismaModel> | $Enums.HostingQuoteBilling
+}
+
+export type NestedEnumHostingQuoteStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteStatus | Prisma.EnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteStatusFilter<$PrismaModel> | $Enums.HostingQuoteStatus
+}
+
+export type NestedEnumHostingQuoteBillingWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteBilling | Prisma.EnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteBilling[] | Prisma.ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteBillingWithAggregatesFilter<$PrismaModel> | $Enums.HostingQuoteBilling
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumHostingQuoteBillingFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumHostingQuoteBillingFilter<$PrismaModel>
+}
+
+export type NestedEnumHostingQuoteStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.HostingQuoteStatus | Prisma.EnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.HostingQuoteStatus[] | Prisma.ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumHostingQuoteStatusWithAggregatesFilter<$PrismaModel> | $Enums.HostingQuoteStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumHostingQuoteStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumHostingQuoteStatusFilter<$PrismaModel>
 }
 
 export type NestedJsonNullableFilter<$PrismaModel = never> =

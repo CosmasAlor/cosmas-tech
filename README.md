@@ -3,14 +3,29 @@
 COSMAS TECH is a Next.js website and service platform for network infrastructure,
 Mikhmon hosting, secure connectivity and professional network services.
 
-## Phase 1 foundation
+## Current project status
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- React
-- Lucide React
-- Framer Motion
+The public website, customer dashboard and admin workflows are implemented. The
+current stopping point is the manual cash-payment workflow:
+
+- Customers can submit hosting enquiries, receive a quote, accept it and report
+  cash handover for an admin-approved order.
+- Admins can review cash claims, confirm receipt or reject a claim with a reason.
+- Confirming a claim marks the order paid. Payment gateways, email automation,
+  subscriptions and service provisioning are not enabled.
+- Prices are demonstrations, and Mikhmon availability is still described as
+  planned.
+
+The customer claim and admin approval flow was tested locally using simulated
+QA data; the temporary records were removed. The rejection path has not yet been
+browser-tested.
+
+## Next session
+
+1. Browser-test rejecting a cash claim and confirm the rejection reason is shown
+   to the customer; check whether the customer can submit a new claim afterward.
+2. Review the remaining project phases and agree on the next implementation
+   scope before starting it.
 
 ## Requirements
 

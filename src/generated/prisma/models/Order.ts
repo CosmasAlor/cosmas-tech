@@ -244,6 +244,7 @@ export type OrderWhereInput = {
   items?: Prisma.OrderItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+  hostingQuote?: Prisma.XOR<Prisma.HostingQuoteNullableScalarRelationFilter, Prisma.HostingQuoteWhereInput> | null
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -259,6 +260,7 @@ export type OrderOrderByWithRelationInput = {
   items?: Prisma.OrderItemOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
+  hostingQuote?: Prisma.HostingQuoteOrderByWithRelationInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -277,6 +279,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   items?: Prisma.OrderItemListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+  hostingQuote?: Prisma.XOR<Prisma.HostingQuoteNullableScalarRelationFilter, Prisma.HostingQuoteWhereInput> | null
 }, "id" | "orderNumber">
 
 export type OrderOrderByWithAggregationInput = {
@@ -321,6 +324,7 @@ export type OrderCreateInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -335,6 +339,7 @@ export type OrderUncheckedCreateInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -349,6 +354,7 @@ export type OrderUpdateInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -363,6 +369,7 @@ export type OrderUncheckedUpdateInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -453,6 +460,11 @@ export type OrderScalarRelationFilter = {
   isNot?: Prisma.OrderWhereInput
 }
 
+export type OrderNullableScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput | null
+  isNot?: Prisma.OrderWhereInput | null
+}
+
 export type OrderCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
@@ -541,6 +553,22 @@ export type OrderUpdateOneRequiredWithoutSubscriptionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutSubscriptionInput, Prisma.OrderUpdateWithoutSubscriptionInput>, Prisma.OrderUncheckedUpdateWithoutSubscriptionInput>
 }
 
+export type OrderCreateNestedOneWithoutHostingQuoteInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutHostingQuoteInput, Prisma.OrderUncheckedCreateWithoutHostingQuoteInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutHostingQuoteInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneWithoutHostingQuoteNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutHostingQuoteInput, Prisma.OrderUncheckedCreateWithoutHostingQuoteInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutHostingQuoteInput
+  upsert?: Prisma.OrderUpsertWithoutHostingQuoteInput
+  disconnect?: Prisma.OrderWhereInput | boolean
+  delete?: Prisma.OrderWhereInput | boolean
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutHostingQuoteInput, Prisma.OrderUpdateWithoutHostingQuoteInput>, Prisma.OrderUncheckedUpdateWithoutHostingQuoteInput>
+}
+
 export type OrderCreateWithoutUserInput = {
   id?: string
   orderNumber: string
@@ -552,6 +580,7 @@ export type OrderCreateWithoutUserInput = {
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutUserInput = {
@@ -565,6 +594,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutUserInput = {
@@ -618,6 +648,7 @@ export type OrderCreateWithoutItemsInput = {
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
@@ -631,6 +662,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -660,6 +692,7 @@ export type OrderUpdateWithoutItemsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -673,6 +706,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutPaymentsInput = {
@@ -686,6 +720,7 @@ export type OrderCreateWithoutPaymentsInput = {
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutPaymentsInput = {
@@ -699,6 +734,7 @@ export type OrderUncheckedCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutPaymentsInput = {
@@ -728,6 +764,7 @@ export type OrderUpdateWithoutPaymentsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutPaymentsInput = {
@@ -741,6 +778,7 @@ export type OrderUncheckedUpdateWithoutPaymentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutSubscriptionInput = {
@@ -754,6 +792,7 @@ export type OrderCreateWithoutSubscriptionInput = {
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutSubscriptionInput = {
@@ -767,6 +806,7 @@ export type OrderUncheckedCreateWithoutSubscriptionInput = {
   updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutSubscriptionInput = {
@@ -796,6 +836,7 @@ export type OrderUpdateWithoutSubscriptionInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutSubscriptionInput = {
@@ -809,6 +850,79 @@ export type OrderUncheckedUpdateWithoutSubscriptionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedUpdateOneWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutHostingQuoteInput = {
+  id?: string
+  orderNumber: string
+  status?: $Enums.OrderStatus
+  currency: string
+  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutOrderInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutHostingQuoteInput = {
+  id?: string
+  orderNumber: string
+  userId: string
+  status?: $Enums.OrderStatus
+  currency: string
+  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrderInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutHostingQuoteInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutHostingQuoteInput, Prisma.OrderUncheckedCreateWithoutHostingQuoteInput>
+}
+
+export type OrderUpsertWithoutHostingQuoteInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutHostingQuoteInput, Prisma.OrderUncheckedUpdateWithoutHostingQuoteInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutHostingQuoteInput, Prisma.OrderUncheckedCreateWithoutHostingQuoteInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutHostingQuoteInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutHostingQuoteInput, Prisma.OrderUncheckedUpdateWithoutHostingQuoteInput>
+}
+
+export type OrderUpdateWithoutHostingQuoteInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutHostingQuoteInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderCreateManyUserInput = {
@@ -832,6 +946,7 @@ export type OrderUpdateWithoutUserInput = {
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutUserInput = {
@@ -845,6 +960,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrderNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrderNestedInput
+  hostingQuote?: Prisma.HostingQuoteUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutUserInput = {
@@ -910,6 +1026,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Order$paymentsArgs<ExtArgs>
   subscription?: boolean | Prisma.Order$subscriptionArgs<ExtArgs>
+  hostingQuote?: boolean | Prisma.Order$hostingQuoteArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -954,6 +1071,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Order$paymentsArgs<ExtArgs>
   subscription?: boolean | Prisma.Order$subscriptionArgs<ExtArgs>
+  hostingQuote?: boolean | Prisma.Order$hostingQuoteArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -970,6 +1088,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     items: Prisma.$OrderItemPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
+    hostingQuote: Prisma.$HostingQuotePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1378,6 +1497,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Order$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscription<T extends Prisma.Order$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  hostingQuote<T extends Prisma.Order$hostingQuoteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$hostingQuoteArgs<ExtArgs>>): Prisma.Prisma__HostingQuoteClient<runtime.Types.Result.GetResult<Prisma.$HostingQuotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1880,6 +2000,25 @@ export type Order$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.SubscriptionInclude<ExtArgs> | null
   where?: Prisma.SubscriptionWhereInput
+}
+
+/**
+ * Order.hostingQuote
+ */
+export type Order$hostingQuoteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HostingQuote
+   */
+  select?: Prisma.HostingQuoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HostingQuote
+   */
+  omit?: Prisma.HostingQuoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HostingQuoteInclude<ExtArgs> | null
+  where?: Prisma.HostingQuoteWhereInput
 }
 
 /**

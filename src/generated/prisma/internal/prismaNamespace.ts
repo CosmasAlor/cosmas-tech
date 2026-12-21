@@ -414,6 +414,7 @@ export const ModelName = {
   ProvisioningJob: 'ProvisioningJob',
   SupportTicket: 'SupportTicket',
   SupportMessage: 'SupportMessage',
+  HostingQuote: 'HostingQuote',
   Notification: 'Notification',
   AuditLog: 'AuditLog'
 } as const
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "session" | "verificationToken" | "passwordResetToken" | "customerProfile" | "service" | "plan" | "order" | "orderItem" | "payment" | "subscription" | "subdomain" | "mikhmonInstance" | "provisioningJob" | "supportTicket" | "supportMessage" | "notification" | "auditLog"
+    modelProps: "user" | "account" | "session" | "verificationToken" | "passwordResetToken" | "customerProfile" | "service" | "plan" | "order" | "orderItem" | "payment" | "subscription" | "subdomain" | "mikhmonInstance" | "provisioningJob" | "supportTicket" | "supportMessage" | "hostingQuote" | "notification" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1693,6 +1694,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HostingQuote: {
+      payload: Prisma.$HostingQuotePayload<ExtArgs>
+      fields: Prisma.HostingQuoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HostingQuoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HostingQuoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>
+        }
+        findFirst: {
+          args: Prisma.HostingQuoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HostingQuoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>
+        }
+        findMany: {
+          args: Prisma.HostingQuoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>[]
+        }
+        create: {
+          args: Prisma.HostingQuoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>
+        }
+        createMany: {
+          args: Prisma.HostingQuoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HostingQuoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>[]
+        }
+        delete: {
+          args: Prisma.HostingQuoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>
+        }
+        update: {
+          args: Prisma.HostingQuoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>
+        }
+        deleteMany: {
+          args: Prisma.HostingQuoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HostingQuoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HostingQuoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>[]
+        }
+        upsert: {
+          args: Prisma.HostingQuoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HostingQuotePayload>
+        }
+        aggregate: {
+          args: Prisma.HostingQuoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHostingQuote>
+        }
+        groupBy: {
+          args: Prisma.HostingQuoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HostingQuoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HostingQuoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HostingQuoteCountAggregateOutputType> | number
+        }
+      }
+    }
     Notification: {
       payload: Prisma.$NotificationPayload<ExtArgs>
       fields: Prisma.NotificationFieldRefs
@@ -2133,6 +2208,27 @@ export const SupportMessageScalarFieldEnum = {
 export type SupportMessageScalarFieldEnum = (typeof SupportMessageScalarFieldEnum)[keyof typeof SupportMessageScalarFieldEnum]
 
 
+export const HostingQuoteScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  customerId: 'customerId',
+  createdById: 'createdById',
+  description: 'description',
+  amount: 'amount',
+  currency: 'currency',
+  billingType: 'billingType',
+  status: 'status',
+  orderId: 'orderId',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  declinedAt: 'declinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HostingQuoteScalarFieldEnum = (typeof HostingQuoteScalarFieldEnum)[keyof typeof HostingQuoteScalarFieldEnum]
+
+
 export const NotificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -2369,6 +2465,34 @@ export type ListEnumSupportStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'HostingQuoteBilling'
+ */
+export type EnumHostingQuoteBillingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostingQuoteBilling'>
+    
+
+
+/**
+ * Reference to a field of type 'HostingQuoteBilling[]'
+ */
+export type ListEnumHostingQuoteBillingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostingQuoteBilling[]'>
+    
+
+
+/**
+ * Reference to a field of type 'HostingQuoteStatus'
+ */
+export type EnumHostingQuoteStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostingQuoteStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'HostingQuoteStatus[]'
+ */
+export type ListEnumHostingQuoteStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'HostingQuoteStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -2563,6 +2687,7 @@ export type GlobalOmitConfig = {
   provisioningJob?: Prisma.ProvisioningJobOmit
   supportTicket?: Prisma.SupportTicketOmit
   supportMessage?: Prisma.SupportMessageOmit
+  hostingQuote?: Prisma.HostingQuoteOmit
   notification?: Prisma.NotificationOmit
   auditLog?: Prisma.AuditLogOmit
 }

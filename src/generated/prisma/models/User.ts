@@ -220,6 +220,8 @@ export type UserWhereInput = {
   subscriptions?: Prisma.SubscriptionListRelationFilter
   mikhmonInstances?: Prisma.MikhmonInstanceListRelationFilter
   supportTickets?: Prisma.SupportTicketListRelationFilter
+  receivedHostingQuotes?: Prisma.HostingQuoteListRelationFilter
+  createdHostingQuotes?: Prisma.HostingQuoteListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
@@ -243,6 +245,8 @@ export type UserOrderByWithRelationInput = {
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
   mikhmonInstances?: Prisma.MikhmonInstanceOrderByRelationAggregateInput
   supportTickets?: Prisma.SupportTicketOrderByRelationAggregateInput
+  receivedHostingQuotes?: Prisma.HostingQuoteOrderByRelationAggregateInput
+  createdHostingQuotes?: Prisma.HostingQuoteOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
@@ -269,6 +273,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   subscriptions?: Prisma.SubscriptionListRelationFilter
   mikhmonInstances?: Prisma.MikhmonInstanceListRelationFilter
   supportTickets?: Prisma.SupportTicketListRelationFilter
+  receivedHostingQuotes?: Prisma.HostingQuoteListRelationFilter
+  createdHostingQuotes?: Prisma.HostingQuoteListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
@@ -322,6 +328,8 @@ export type UserCreateInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -345,6 +353,8 @@ export type UserUncheckedCreateInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -368,6 +378,8 @@ export type UserUpdateInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -391,6 +403,8 @@ export type UserUncheckedUpdateInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -626,6 +640,34 @@ export type UserUpdateOneRequiredWithoutSupportTicketsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSupportTicketsInput, Prisma.UserUpdateWithoutSupportTicketsInput>, Prisma.UserUncheckedUpdateWithoutSupportTicketsInput>
 }
 
+export type UserCreateNestedOneWithoutReceivedHostingQuotesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutReceivedHostingQuotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedHostingQuotesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCreatedHostingQuotesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutCreatedHostingQuotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedHostingQuotesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReceivedHostingQuotesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutReceivedHostingQuotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedHostingQuotesInput
+  upsert?: Prisma.UserUpsertWithoutReceivedHostingQuotesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedHostingQuotesInput, Prisma.UserUpdateWithoutReceivedHostingQuotesInput>, Prisma.UserUncheckedUpdateWithoutReceivedHostingQuotesInput>
+}
+
+export type UserUpdateOneRequiredWithoutCreatedHostingQuotesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutCreatedHostingQuotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedHostingQuotesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedHostingQuotesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedHostingQuotesInput, Prisma.UserUpdateWithoutCreatedHostingQuotesInput>, Prisma.UserUncheckedUpdateWithoutCreatedHostingQuotesInput>
+}
+
 export type UserCreateNestedOneWithoutNotificationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
@@ -672,6 +714,8 @@ export type UserCreateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -694,6 +738,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -732,6 +778,8 @@ export type UserUpdateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -754,6 +802,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -776,6 +826,8 @@ export type UserCreateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -798,6 +850,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -836,6 +890,8 @@ export type UserUpdateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -858,6 +914,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -880,6 +938,8 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -902,6 +962,8 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -940,6 +1002,8 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -962,6 +1026,8 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -983,6 +1049,8 @@ export type UserCreateWithoutProfileInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1005,6 +1073,8 @@ export type UserUncheckedCreateWithoutProfileInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1043,6 +1113,8 @@ export type UserUpdateWithoutProfileInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1065,6 +1137,8 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1087,6 +1161,8 @@ export type UserCreateWithoutOrdersInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1109,6 +1185,8 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1147,6 +1225,8 @@ export type UserUpdateWithoutOrdersInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1169,6 +1249,8 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1191,6 +1273,8 @@ export type UserCreateWithoutPaymentsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1213,6 +1297,8 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1251,6 +1337,8 @@ export type UserUpdateWithoutPaymentsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1273,6 +1361,8 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1295,6 +1385,8 @@ export type UserCreateWithoutSubscriptionsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1317,6 +1409,8 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1355,6 +1449,8 @@ export type UserUpdateWithoutSubscriptionsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1377,6 +1473,8 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1399,6 +1497,8 @@ export type UserCreateWithoutMikhmonInstancesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1421,6 +1521,8 @@ export type UserUncheckedCreateWithoutMikhmonInstancesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1459,6 +1561,8 @@ export type UserUpdateWithoutMikhmonInstancesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1481,6 +1585,8 @@ export type UserUncheckedUpdateWithoutMikhmonInstancesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1503,6 +1609,8 @@ export type UserCreateWithoutSupportTicketsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -1525,6 +1633,8 @@ export type UserUncheckedCreateWithoutSupportTicketsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -1563,6 +1673,8 @@ export type UserUpdateWithoutSupportTicketsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -1585,6 +1697,232 @@ export type UserUncheckedUpdateWithoutSupportTicketsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReceivedHostingQuotesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReceivedHostingQuotesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReceivedHostingQuotesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutReceivedHostingQuotesInput>
+}
+
+export type UserCreateWithoutCreatedHostingQuotesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.CustomerProfileCreateNestedOneWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedHostingQuotesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  emailVerifiedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.CustomerProfileUncheckedCreateNestedOneWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedHostingQuotesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutCreatedHostingQuotesInput>
+}
+
+export type UserUpsertWithoutReceivedHostingQuotesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedHostingQuotesInput, Prisma.UserUncheckedUpdateWithoutReceivedHostingQuotesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutReceivedHostingQuotesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedHostingQuotesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedHostingQuotesInput, Prisma.UserUncheckedUpdateWithoutReceivedHostingQuotesInput>
+}
+
+export type UserUpdateWithoutReceivedHostingQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedHostingQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutCreatedHostingQuotesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedHostingQuotesInput, Prisma.UserUncheckedUpdateWithoutCreatedHostingQuotesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedHostingQuotesInput, Prisma.UserUncheckedCreateWithoutCreatedHostingQuotesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedHostingQuotesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedHostingQuotesInput, Prisma.UserUncheckedUpdateWithoutCreatedHostingQuotesInput>
+}
+
+export type UserUpdateWithoutCreatedHostingQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.CustomerProfileUpdateOneWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedHostingQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.CustomerProfileUncheckedUpdateOneWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1608,6 +1946,8 @@ export type UserCreateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1630,6 +1970,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1668,6 +2010,8 @@ export type UserUpdateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1690,6 +2034,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1712,6 +2058,8 @@ export type UserCreateWithoutAuditLogsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1734,6 +2082,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedCreateNestedManyWithoutUserInput
   supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCustomerInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1772,6 +2122,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1794,6 +2146,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   mikhmonInstances?: Prisma.MikhmonInstanceUncheckedUpdateManyWithoutUserNestedInput
   supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  receivedHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCustomerNestedInput
+  createdHostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1811,6 +2165,8 @@ export type UserCountOutputType = {
   subscriptions: number
   mikhmonInstances: number
   supportTickets: number
+  receivedHostingQuotes: number
+  createdHostingQuotes: number
   auditLogs: number
   notifications: number
   accounts: number
@@ -1824,6 +2180,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   subscriptions?: boolean | UserCountOutputTypeCountSubscriptionsArgs
   mikhmonInstances?: boolean | UserCountOutputTypeCountMikhmonInstancesArgs
   supportTickets?: boolean | UserCountOutputTypeCountSupportTicketsArgs
+  receivedHostingQuotes?: boolean | UserCountOutputTypeCountReceivedHostingQuotesArgs
+  createdHostingQuotes?: boolean | UserCountOutputTypeCountCreatedHostingQuotesArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
@@ -1879,6 +2237,20 @@ export type UserCountOutputTypeCountSupportTicketsArgs<ExtArgs extends runtime.T
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountReceivedHostingQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HostingQuoteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedHostingQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HostingQuoteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuditLogWhereInput
 }
@@ -1928,6 +2300,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   subscriptions?: boolean | Prisma.User$subscriptionsArgs<ExtArgs>
   mikhmonInstances?: boolean | Prisma.User$mikhmonInstancesArgs<ExtArgs>
   supportTickets?: boolean | Prisma.User$supportTicketsArgs<ExtArgs>
+  receivedHostingQuotes?: boolean | Prisma.User$receivedHostingQuotesArgs<ExtArgs>
+  createdHostingQuotes?: boolean | Prisma.User$createdHostingQuotesArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
@@ -1980,6 +2354,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   subscriptions?: boolean | Prisma.User$subscriptionsArgs<ExtArgs>
   mikhmonInstances?: boolean | Prisma.User$mikhmonInstancesArgs<ExtArgs>
   supportTickets?: boolean | Prisma.User$supportTicketsArgs<ExtArgs>
+  receivedHostingQuotes?: boolean | Prisma.User$receivedHostingQuotesArgs<ExtArgs>
+  createdHostingQuotes?: boolean | Prisma.User$createdHostingQuotesArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
@@ -1999,6 +2375,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
     mikhmonInstances: Prisma.$MikhmonInstancePayload<ExtArgs>[]
     supportTickets: Prisma.$SupportTicketPayload<ExtArgs>[]
+    receivedHostingQuotes: Prisma.$HostingQuotePayload<ExtArgs>[]
+    createdHostingQuotes: Prisma.$HostingQuotePayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
@@ -2415,6 +2793,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   subscriptions<T extends Prisma.User$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mikhmonInstances<T extends Prisma.User$mikhmonInstancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mikhmonInstancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MikhmonInstancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   supportTickets<T extends Prisma.User$supportTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$supportTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportTicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedHostingQuotes<T extends Prisma.User$receivedHostingQuotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedHostingQuotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HostingQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdHostingQuotes<T extends Prisma.User$createdHostingQuotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdHostingQuotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HostingQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2987,6 +3367,54 @@ export type User$supportTicketsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.SupportTicketScalarFieldEnum | Prisma.SupportTicketScalarFieldEnum[]
+}
+
+/**
+ * User.receivedHostingQuotes
+ */
+export type User$receivedHostingQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HostingQuote
+   */
+  select?: Prisma.HostingQuoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HostingQuote
+   */
+  omit?: Prisma.HostingQuoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HostingQuoteInclude<ExtArgs> | null
+  where?: Prisma.HostingQuoteWhereInput
+  orderBy?: Prisma.HostingQuoteOrderByWithRelationInput | Prisma.HostingQuoteOrderByWithRelationInput[]
+  cursor?: Prisma.HostingQuoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HostingQuoteScalarFieldEnum | Prisma.HostingQuoteScalarFieldEnum[]
+}
+
+/**
+ * User.createdHostingQuotes
+ */
+export type User$createdHostingQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HostingQuote
+   */
+  select?: Prisma.HostingQuoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HostingQuote
+   */
+  omit?: Prisma.HostingQuoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HostingQuoteInclude<ExtArgs> | null
+  where?: Prisma.HostingQuoteWhereInput
+  orderBy?: Prisma.HostingQuoteOrderByWithRelationInput | Prisma.HostingQuoteOrderByWithRelationInput[]
+  cursor?: Prisma.HostingQuoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HostingQuoteScalarFieldEnum | Prisma.HostingQuoteScalarFieldEnum[]
 }
 
 /**

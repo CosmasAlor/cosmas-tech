@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -9,17 +8,19 @@ import {
   ArrowUpRight,
   Cable,
   Check,
+  ClipboardList,
+  Compass,
   ChevronRight,
   Globe2,
-  Menu,
   Network,
   Router,
   Server,
   ShieldCheck,
   Wifi,
-  X,
-  Zap,
+  Wrench,
 } from "lucide-react";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 
 const services = [
   {
@@ -28,15 +29,13 @@ const services = [
     description:
       "Design, configuration and management of reliable networks for businesses and internet service providers.",
     icon: Network,
-    className: "md:col-span-7",
   },
   {
     id: "02",
     title: "Mikhmon hosting",
     description:
-      "Your own hosted hotspot management platform, with a dedicated environment and simple online access.",
+      "A planned hosted hotspot management platform, with a customer-specific environment and online access.",
     icon: Server,
-    className: "md:col-span-5",
   },
   {
     id: "03",
@@ -44,7 +43,6 @@ const services = [
     description:
       "WireGuard VPN and secure remote management for your network infrastructure.",
     icon: ShieldCheck,
-    className: "md:col-span-5",
   },
   {
     id: "04",
@@ -52,90 +50,20 @@ const services = [
     description:
       "Hotspot deployment, wireless coverage planning and professional network support.",
     icon: Wifi,
-    className: "md:col-span-7",
   },
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
-    <main className="min-h-screen overflow-hidden bg-[#07090e] text-white">
-      {/* Navigation */}
-      <header className="relative z-50 px-5 pt-5 sm:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/[0.09] bg-[#10141c]/85 px-5 py-4 backdrop-blur-xl sm:px-7">
-          <a href="#home" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500 shadow-lg shadow-blue-500/30">
-              <Zap size={20} fill="white" />
-            </div>
-            <span className="text-[15px] font-bold tracking-[0.13em]">
-              COSMAS <span className="text-blue-400">TECH</span>
-            </span>
-          </a>
+    <div className="min-h-screen overflow-hidden bg-[#07090e] text-white">
+      <SiteHeader />
 
-          <nav className="hidden items-center gap-9 text-[13px] text-slate-400 lg:flex">
-            <a href="#home" className="transition hover:text-white">Home</a>
-            <a href="#services" className="transition hover:text-white">Solutions</a>
-            <a href="#hosting" className="transition hover:text-white">Mikhmon</a>
-            <a href="#about" className="transition hover:text-white">About</a>
-            <a href="#contact" className="transition hover:text-white">Contact</a>
-          </nav>
-
-          <div className="hidden items-center gap-5 sm:flex">
-            <a href="/login" className="text-sm text-slate-300 transition hover:text-white">
-              Sign in
-            </a>
-            <a
-              href="/register"
-              className="group flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-xs font-semibold transition hover:bg-blue-400"
-            >
-              Get started
-              <ArrowUpRight size={15} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-
-          <button
-            className="rounded-lg border border-white/10 p-2 sm:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav className="mx-auto mt-2 max-w-7xl rounded-xl border border-white/10 bg-[#10141c] p-5 sm:hidden">
-            {[
-              ["Home", "#home"],
-              ["Solutions", "#services"],
-              ["Mikhmon", "#hosting"],
-              ["About", "#about"],
-              ["Contact", "#contact"],
-              ["Sign in", "/login"],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                onClick={closeMenu}
-                className="block border-b border-white/[0.06] py-3 text-sm text-slate-300"
-              >
-                {label}
-              </a>
-            ))}
-            <a href="/register" onClick={closeMenu} className="mt-4 block rounded-lg bg-blue-500 p-3 text-center text-sm font-semibold">
-              Get started
-            </a>
-          </nav>
-        )}
-      </header>
-
+      <main>
       {/* Hero */}
-      <section id="home" className="relative px-5 sm:px-8">
+      <section id="home" className="relative scroll-mt-8 px-5 sm:px-8">
         <div className="pointer-events-none absolute left-1/2 top-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-blue-600/[0.12] blur-[150px]" />
 
-        <div className="relative mx-auto grid min-h-[690px] max-w-7xl items-center gap-14 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+        <div className="relative mx-auto grid min-h-[620px] max-w-7xl items-center gap-10 py-20 sm:gap-14 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
@@ -201,7 +129,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.15 }}
-            className="relative mx-auto aspect-square w-full max-w-[530px]"
+            className="relative mx-auto aspect-square w-full max-w-[500px]"
           >
             <div className="absolute inset-[10%] rounded-full bg-blue-600/20 blur-[90px]" />
             <div className="absolute inset-[8%] rounded-full border border-blue-400/[0.13]" />
@@ -253,7 +181,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section id="services" className="bg-[#0b0e15] px-5 py-28 sm:px-8">
+      <section id="services" className="scroll-mt-8 bg-[#0b0e15] px-5 py-24 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 grid gap-7 md:grid-cols-2 md:items-end">
             <div>
@@ -272,7 +200,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {services.map((service, index) => (
               <motion.article
                 key={service.id}
@@ -280,7 +208,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className={`${service.className} group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111722] p-8 transition duration-500 hover:border-blue-400/30 sm:p-10`}
+                className="group relative min-h-[300px] overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111722] p-7 transition duration-500 hover:border-blue-400/30 sm:p-9"
               >
                 <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-500/[0.07] blur-[65px] transition duration-500 group-hover:bg-blue-500/20" />
                 <div className="relative flex h-full flex-col justify-between gap-12">
@@ -295,7 +223,7 @@ export default function Home() {
                     <p className="mt-4 max-w-md text-sm leading-7 text-slate-400">
                       {service.description}
                     </p>
-                    <a href="#contact" className="mt-7 inline-flex items-center gap-2 text-xs font-semibold text-blue-400 transition group-hover:gap-4">
+                    <a href="/services" className="mt-7 inline-flex items-center gap-2 text-xs font-semibold text-blue-400 transition group-hover:gap-4">
                       Explore service <ArrowRight size={15} />
                     </a>
                   </div>
@@ -306,8 +234,40 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="px-5 py-24 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 max-w-2xl">
+            <div className="mb-5 text-[10px] font-semibold uppercase tracking-[0.23em] text-blue-400">A clear way forward</div>
+            <h2 className="text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
+              Good infrastructure starts with <span className="text-slate-500">good questions.</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400">
+              Every project is different. We begin by understanding the environment and agree on the work before implementation starts.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              { number: "01", title: "Understand", text: "Describe your network, the people who use it and the challenge you want to solve.", icon: Compass },
+              { number: "02", title: "Define", text: "Confirm the requirements, boundaries and next steps before work begins.", icon: ClipboardList },
+              { number: "03", title: "Deliver", text: "Implement the agreed solution with care for the systems already in use.", icon: Wrench },
+            ].map((step) => (
+              <article key={step.number} className="rounded-3xl border border-white/[0.08] bg-[#111722] p-7 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-blue-300">
+                    <step.icon size={20} />
+                  </span>
+                  <span className="text-xs tracking-[0.18em] text-slate-600">{step.number}</span>
+                </div>
+                <h3 className="mt-7 text-xl font-semibold">{step.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{step.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Mikhmon feature */}
-      <section id="hosting" className="relative overflow-hidden px-5 py-28 sm:px-8">
+      <section id="hosting" className="relative scroll-mt-8 overflow-hidden bg-[#0b0e15] px-5 py-24 sm:px-8 sm:py-28">
         <div className="pointer-events-none absolute right-0 top-0 h-[450px] w-[450px] rounded-full bg-blue-600/[0.12] blur-[130px]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <div>
@@ -323,17 +283,15 @@ export default function Home() {
               <span className="text-blue-400">Your control.</span>
             </h2>
             <p className="mt-7 max-w-lg text-sm leading-8 text-slate-400">
-              Mikhmon hosting designed for hotspot operators. Get a dedicated
-              hosted environment, a personal subdomain and a simpler way
-              to manage your service.
+              Mikhmon hosting is being planned for hotspot operators. The concept combines a dedicated environment with a personal subdomain and simple online access.
             </p>
 
             <div className="mt-8 space-y-4">
               {[
-                "Dedicated Mikhmon environment",
-                "Personal subdomain",
-                "Central customer management",
-                "Subscription and renewal management",
+                "Planned dedicated Mikhmon environment",
+                "Planned customer subdomain",
+                "Customer and subscription management under development",
+                "Availability and plan confirmed before ordering",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 text-sm text-slate-300">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/15 text-blue-300">
@@ -344,9 +302,12 @@ export default function Home() {
               ))}
             </div>
 
-            <a href="#contact" className="mt-10 inline-flex items-center gap-3 rounded-xl bg-blue-500 px-6 py-4 text-sm font-semibold transition hover:bg-blue-400">
+            <a href="/mikhmon-hosting" className="mt-10 inline-flex items-center gap-3 rounded-xl bg-blue-500 px-6 py-4 text-sm font-semibold transition hover:bg-blue-400">
               Discover Mikhmon hosting <ArrowUpRight size={17} />
             </a>
+            <p className="mt-4 max-w-lg text-xs leading-6 text-slate-500">
+              Hosting plans and availability are confirmed directly before an order is accepted.
+            </p>
           </div>
 
           <div className="relative">
@@ -395,9 +356,9 @@ export default function Home() {
       </section>
 
       {/* About / CTA */}
-      <section id="about" className="border-y border-white/[0.07] bg-[#0b0e15] px-5 py-24 sm:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
-          <div>
+      <section id="about" className="scroll-mt-8 border-y border-white/[0.07] px-5 py-24 sm:px-8 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-start">
+          <div className="md:sticky md:top-12">
             <div className="mb-5 text-[10px] font-semibold uppercase tracking-[0.23em] text-blue-400">
               Built around your infrastructure
             </div>
@@ -412,14 +373,27 @@ export default function Home() {
               and secure connectivity. We bring together the tools and
               technical expertise businesses need to operate with confidence.
             </p>
-            <a href="#contact" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {[
+                ["Practical by design", "Solutions shaped around real operating needs."],
+                ["Clear scope", "Requirements and expectations agreed up front."],
+                ["Security considered", "Connectivity designed with controlled access in mind."],
+                ["Built to maintain", "An approach that respects existing systems."],
+              ].map(([title, text]) => (
+                <div key={title} className="rounded-2xl border border-white/[0.08] bg-[#111722] p-5">
+                  <h3 className="text-sm font-semibold">{title}</h3>
+                  <p className="mt-2 text-xs leading-6 text-slate-500">{text}</p>
+                </div>
+              ))}
+            </div>
+            <a href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300">
               Talk about your project <ArrowUpRight size={16} />
             </a>
           </div>
         </div>
       </section>
 
-      <section id="contact" className="relative overflow-hidden px-5 py-28 sm:px-8">
+      <section id="contact" className="relative scroll-mt-8 overflow-hidden px-5 py-24 sm:px-8 sm:py-28">
         <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/15 blur-[120px]" />
         <div className="relative mx-auto max-w-4xl text-center">
           <div className="mb-6 text-[10px] font-semibold uppercase tracking-[0.25em] text-blue-400">
@@ -434,32 +408,14 @@ export default function Home() {
             Tell us what you&apos;re building. Let&apos;s discuss the right
             technology solution for your business.
           </p>
-          <a href="mailto:info@cosmas.tech" className="mt-9 inline-flex items-center gap-3 rounded-xl bg-blue-500 px-7 py-4 text-sm font-semibold transition hover:bg-blue-400">
-            Contact COSMAS TECH <ArrowUpRight size={17} />
+          <a href="/contact" className="mt-9 inline-flex items-center gap-3 rounded-xl bg-blue-500 px-7 py-4 text-sm font-semibold transition hover:bg-blue-400">
+            Tell us about your project <ArrowUpRight size={17} />
           </a>
         </div>
       </section>
+      </main>
 
-      {/* Footer */}
-      <footer className="border-t border-white/[0.08] bg-[#07090e] px-5 py-10 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 sm:flex-row sm:items-center">
-          <div>
-            <div className="text-sm font-bold tracking-[0.13em]">
-              COSMAS <span className="text-blue-400">TECH</span>
-            </div>
-            <p className="mt-2 text-xs text-slate-600">Technology without boundaries.</p>
-          </div>
-          <div className="flex flex-wrap gap-6 text-xs text-slate-500">
-            <a href="#services" className="hover:text-white">Solutions</a>
-            <a href="#hosting" className="hover:text-white">Mikhmon</a>
-            <a href="#about" className="hover:text-white">About</a>
-            <a href="#contact" className="hover:text-white">Contact</a>
-          </div>
-          <div className="text-xs text-slate-600">
-            © COSMAS TECH
-          </div>
-        </div>
-      </footer>
-    </main>
+      <SiteFooter />
+    </div>
   );
 }

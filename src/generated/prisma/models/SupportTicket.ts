@@ -200,6 +200,7 @@ export type SupportTicketWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"SupportTicket"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   messages?: Prisma.SupportMessageListRelationFilter
+  hostingQuotes?: Prisma.HostingQuoteListRelationFilter
 }
 
 export type SupportTicketOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type SupportTicketOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   messages?: Prisma.SupportMessageOrderByRelationAggregateInput
+  hostingQuotes?: Prisma.HostingQuoteOrderByRelationAggregateInput
 }
 
 export type SupportTicketWhereUniqueInput = Prisma.AtLeast<{
@@ -227,6 +229,7 @@ export type SupportTicketWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"SupportTicket"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   messages?: Prisma.SupportMessageListRelationFilter
+  hostingQuotes?: Prisma.HostingQuoteListRelationFilter
 }, "id">
 
 export type SupportTicketOrderByWithAggregationInput = {
@@ -264,6 +267,7 @@ export type SupportTicketCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSupportTicketsInput
   messages?: Prisma.SupportMessageCreateNestedManyWithoutTicketInput
+  hostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutTicketInput
 }
 
 export type SupportTicketUncheckedCreateInput = {
@@ -275,6 +279,7 @@ export type SupportTicketUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutTicketInput
+  hostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutTicketInput
 }
 
 export type SupportTicketUpdateInput = {
@@ -286,6 +291,7 @@ export type SupportTicketUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSupportTicketsNestedInput
   messages?: Prisma.SupportMessageUpdateManyWithoutTicketNestedInput
+  hostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutTicketNestedInput
 }
 
 export type SupportTicketUncheckedUpdateInput = {
@@ -297,6 +303,7 @@ export type SupportTicketUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.SupportMessageUncheckedUpdateManyWithoutTicketNestedInput
+  hostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutTicketNestedInput
 }
 
 export type SupportTicketCreateManyInput = {
@@ -433,6 +440,20 @@ export type SupportTicketUpdateOneRequiredWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SupportTicketUpdateToOneWithWhereWithoutMessagesInput, Prisma.SupportTicketUpdateWithoutMessagesInput>, Prisma.SupportTicketUncheckedUpdateWithoutMessagesInput>
 }
 
+export type SupportTicketCreateNestedOneWithoutHostingQuotesInput = {
+  create?: Prisma.XOR<Prisma.SupportTicketCreateWithoutHostingQuotesInput, Prisma.SupportTicketUncheckedCreateWithoutHostingQuotesInput>
+  connectOrCreate?: Prisma.SupportTicketCreateOrConnectWithoutHostingQuotesInput
+  connect?: Prisma.SupportTicketWhereUniqueInput
+}
+
+export type SupportTicketUpdateOneRequiredWithoutHostingQuotesNestedInput = {
+  create?: Prisma.XOR<Prisma.SupportTicketCreateWithoutHostingQuotesInput, Prisma.SupportTicketUncheckedCreateWithoutHostingQuotesInput>
+  connectOrCreate?: Prisma.SupportTicketCreateOrConnectWithoutHostingQuotesInput
+  upsert?: Prisma.SupportTicketUpsertWithoutHostingQuotesInput
+  connect?: Prisma.SupportTicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupportTicketUpdateToOneWithWhereWithoutHostingQuotesInput, Prisma.SupportTicketUpdateWithoutHostingQuotesInput>, Prisma.SupportTicketUncheckedUpdateWithoutHostingQuotesInput>
+}
+
 export type SupportTicketCreateWithoutUserInput = {
   id?: string
   subject: string
@@ -441,6 +462,7 @@ export type SupportTicketCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.SupportMessageCreateNestedManyWithoutTicketInput
+  hostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutTicketInput
 }
 
 export type SupportTicketUncheckedCreateWithoutUserInput = {
@@ -451,6 +473,7 @@ export type SupportTicketUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutTicketInput
+  hostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutTicketInput
 }
 
 export type SupportTicketCreateOrConnectWithoutUserInput = {
@@ -500,6 +523,7 @@ export type SupportTicketCreateWithoutMessagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSupportTicketsInput
+  hostingQuotes?: Prisma.HostingQuoteCreateNestedManyWithoutTicketInput
 }
 
 export type SupportTicketUncheckedCreateWithoutMessagesInput = {
@@ -510,6 +534,7 @@ export type SupportTicketUncheckedCreateWithoutMessagesInput = {
   assignedTo?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hostingQuotes?: Prisma.HostingQuoteUncheckedCreateNestedManyWithoutTicketInput
 }
 
 export type SupportTicketCreateOrConnectWithoutMessagesInput = {
@@ -536,6 +561,7 @@ export type SupportTicketUpdateWithoutMessagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSupportTicketsNestedInput
+  hostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutTicketNestedInput
 }
 
 export type SupportTicketUncheckedUpdateWithoutMessagesInput = {
@@ -546,6 +572,67 @@ export type SupportTicketUncheckedUpdateWithoutMessagesInput = {
   assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutTicketNestedInput
+}
+
+export type SupportTicketCreateWithoutHostingQuotesInput = {
+  id?: string
+  subject: string
+  status?: $Enums.SupportStatus
+  assignedTo?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSupportTicketsInput
+  messages?: Prisma.SupportMessageCreateNestedManyWithoutTicketInput
+}
+
+export type SupportTicketUncheckedCreateWithoutHostingQuotesInput = {
+  id?: string
+  userId: string
+  subject: string
+  status?: $Enums.SupportStatus
+  assignedTo?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.SupportMessageUncheckedCreateNestedManyWithoutTicketInput
+}
+
+export type SupportTicketCreateOrConnectWithoutHostingQuotesInput = {
+  where: Prisma.SupportTicketWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupportTicketCreateWithoutHostingQuotesInput, Prisma.SupportTicketUncheckedCreateWithoutHostingQuotesInput>
+}
+
+export type SupportTicketUpsertWithoutHostingQuotesInput = {
+  update: Prisma.XOR<Prisma.SupportTicketUpdateWithoutHostingQuotesInput, Prisma.SupportTicketUncheckedUpdateWithoutHostingQuotesInput>
+  create: Prisma.XOR<Prisma.SupportTicketCreateWithoutHostingQuotesInput, Prisma.SupportTicketUncheckedCreateWithoutHostingQuotesInput>
+  where?: Prisma.SupportTicketWhereInput
+}
+
+export type SupportTicketUpdateToOneWithWhereWithoutHostingQuotesInput = {
+  where?: Prisma.SupportTicketWhereInput
+  data: Prisma.XOR<Prisma.SupportTicketUpdateWithoutHostingQuotesInput, Prisma.SupportTicketUncheckedUpdateWithoutHostingQuotesInput>
+}
+
+export type SupportTicketUpdateWithoutHostingQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSupportStatusFieldUpdateOperationsInput | $Enums.SupportStatus
+  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSupportTicketsNestedInput
+  messages?: Prisma.SupportMessageUpdateManyWithoutTicketNestedInput
+}
+
+export type SupportTicketUncheckedUpdateWithoutHostingQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSupportStatusFieldUpdateOperationsInput | $Enums.SupportStatus
+  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.SupportMessageUncheckedUpdateManyWithoutTicketNestedInput
 }
 
 export type SupportTicketCreateManyUserInput = {
@@ -565,6 +652,7 @@ export type SupportTicketUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.SupportMessageUpdateManyWithoutTicketNestedInput
+  hostingQuotes?: Prisma.HostingQuoteUpdateManyWithoutTicketNestedInput
 }
 
 export type SupportTicketUncheckedUpdateWithoutUserInput = {
@@ -575,6 +663,7 @@ export type SupportTicketUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.SupportMessageUncheckedUpdateManyWithoutTicketNestedInput
+  hostingQuotes?: Prisma.HostingQuoteUncheckedUpdateManyWithoutTicketNestedInput
 }
 
 export type SupportTicketUncheckedUpdateManyWithoutUserInput = {
@@ -593,10 +682,12 @@ export type SupportTicketUncheckedUpdateManyWithoutUserInput = {
 
 export type SupportTicketCountOutputType = {
   messages: number
+  hostingQuotes: number
 }
 
 export type SupportTicketCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   messages?: boolean | SupportTicketCountOutputTypeCountMessagesArgs
+  hostingQuotes?: boolean | SupportTicketCountOutputTypeCountHostingQuotesArgs
 }
 
 /**
@@ -616,6 +707,13 @@ export type SupportTicketCountOutputTypeCountMessagesArgs<ExtArgs extends runtim
   where?: Prisma.SupportMessageWhereInput
 }
 
+/**
+ * SupportTicketCountOutputType without action
+ */
+export type SupportTicketCountOutputTypeCountHostingQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HostingQuoteWhereInput
+}
+
 
 export type SupportTicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -627,6 +725,7 @@ export type SupportTicketSelect<ExtArgs extends runtime.Types.Extensions.Interna
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.SupportTicket$messagesArgs<ExtArgs>
+  hostingQuotes?: boolean | Prisma.SupportTicket$hostingQuotesArgs<ExtArgs>
   _count?: boolean | Prisma.SupportTicketCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supportTicket"]>
 
@@ -666,6 +765,7 @@ export type SupportTicketOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type SupportTicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.SupportTicket$messagesArgs<ExtArgs>
+  hostingQuotes?: boolean | Prisma.SupportTicket$hostingQuotesArgs<ExtArgs>
   _count?: boolean | Prisma.SupportTicketCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupportTicketIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -680,6 +780,7 @@ export type $SupportTicketPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     messages: Prisma.$SupportMessagePayload<ExtArgs>[]
+    hostingQuotes: Prisma.$HostingQuotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1085,6 +1186,7 @@ export interface Prisma__SupportTicketClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.SupportTicket$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupportTicket$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hostingQuotes<T extends Prisma.SupportTicket$hostingQuotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupportTicket$hostingQuotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HostingQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1543,6 +1645,30 @@ export type SupportTicket$messagesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.SupportMessageScalarFieldEnum | Prisma.SupportMessageScalarFieldEnum[]
+}
+
+/**
+ * SupportTicket.hostingQuotes
+ */
+export type SupportTicket$hostingQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HostingQuote
+   */
+  select?: Prisma.HostingQuoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HostingQuote
+   */
+  omit?: Prisma.HostingQuoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HostingQuoteInclude<ExtArgs> | null
+  where?: Prisma.HostingQuoteWhereInput
+  orderBy?: Prisma.HostingQuoteOrderByWithRelationInput | Prisma.HostingQuoteOrderByWithRelationInput[]
+  cursor?: Prisma.HostingQuoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HostingQuoteScalarFieldEnum | Prisma.HostingQuoteScalarFieldEnum[]
 }
 
 /**
